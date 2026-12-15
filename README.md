@@ -747,4 +747,5 @@ Checkpoints are written in Orbax format and can be opened in ModelViz.
 
 ## License
 
-No license has been chosen yet, so all rights are reserved by the author until one is added. If you plan to share the project, add a `LICENSE` file (for example MIT or Apache-2.0).
+Released under the [MIT License](LICENSE).
+
