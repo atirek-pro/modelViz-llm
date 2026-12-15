@@ -1,4 +1,4 @@
-//! Fast tensor statistics for Model Viz.
+//! Fast tensor statistics for modelViz-llm.
 //!
 //! The Python server calls these instead of numpy when the extension is installed:
 //!   * `stats_file`  memory-maps a local weight file and reads the tensor in place,

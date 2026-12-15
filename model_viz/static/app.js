@@ -1,4 +1,4 @@
-// Model Viz frontend: plain ES module, no build step.
+// modelViz-llm frontend: plain ES module, no build step.
 // Draws the module graph (HTML boxes), the traced data-flow graph (SVG, dataflow.js),
 // the parameter charts (SVG) and weight heatmaps (canvas).
 

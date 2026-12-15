@@ -120,11 +120,11 @@ render(
     cols=7,
 )
 
-# 2. Using a Colab GPU from your own ModelViz page
+# 2. Using a Colab GPU from your own modelViz-llm page
 render(
-    "swimlane-colab", "Using a Colab GPU from your own ModelViz page",
+    "swimlane-colab", "Using a Colab GPU from your own modelViz-llm page",
     "The page stays on your computer; models, analysis and tuning run on Colab · dashed = every request afterwards",
-    ["You", "Colab notebook", "ModelViz on Colab\n127.0.0.1 only", "Cloudflare\nquick tunnel", "Your browser\nModelViz page"],
+    ["You", "Colab notebook", "modelViz-llm on Colab\n127.0.0.1 only", "Cloudflare\nquick tunnel", "Your browser\nmodelViz-llm page"],
     [
         ("open", 0, 0, "Open the notebook\nGPU runtime"),
         ("setup", 0, 1, "Clone + uv install\n`colab.setup()`"),

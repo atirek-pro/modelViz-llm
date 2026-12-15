@@ -1,4 +1,4 @@
-"""ModelViz: open any model and see, steer, edit, tune, compare and export it from the browser.
+"""modelViz-llm: open any model and see, steer, edit, tune, compare and export it from the browser.
 
 Packages
   api/           FastAPI app, request handling, routers (one per area)

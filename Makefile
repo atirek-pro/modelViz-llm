@@ -1,4 +1,4 @@
-# ModelViz: build and run with Docker, or natively.
+# modelViz-llm: build and run with Docker, or natively.
 #   make up      build the image from the current code and start app + Redis, wait until ready
 #   make gpu     the same on an NVIDIA GPU host (docker-compose.gpu.yml)
 #   make down    stop the containers           make logs   follow the app's log

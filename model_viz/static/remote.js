@@ -1,4 +1,4 @@
-// Use a ModelViz server on another machine (e.g. a Colab GPU behind a tunnel) from this page.
+// Use a modelViz-llm server on another machine (e.g. a Colab GPU behind a tunnel) from this page.
 // Loaded before app.js: when a remote server is set, every fetch("/api/...") goes to it with its access token,
 // so the rest of the UI works unchanged. Set from the GPU chip in the header, or by opening this page with
 // ?remote=<url>&token=<token> (the link colab.launch(tunnel=True) prints).
@@ -56,7 +56,7 @@ function el(tag, attrs = {}, ...children) {
   return e;
 }
 
-/** "Run on" dialog: this computer, or a remote ModelViz server (URL + token). */
+/** "Run on" dialog: this computer, or a remote modelViz-llm server (URL + token). */
 export function showRemoteDialog() {
   const cur = getRemote();
   const url = el("input", { class: "tune-input wide", placeholder: "https://…trycloudflare.com", spellcheck: "false", value: cur?.url || "" });

@@ -1,4 +1,4 @@
-# Model Viz
+# modelViz-llm
 
 Explore, steer and fine-tune LLMs in the browser: from the module graph and the
 traced data flow down to individual weight values.

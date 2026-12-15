@@ -1,4 +1,4 @@
-"""Run ModelViz on Google Colab (or any Jupyter host with a GPU).
+"""Run modelViz-llm on Google Colab (or any Jupyter host with a GPU).
 
     from model_viz import colab
     colab.setup()            # models + outputs on Google Drive (persist across sessions), HF token from Secrets
@@ -77,9 +77,9 @@ def launch(port: int = 8000, window: str = "link", height: int = 900, timeout: f
 
     window   "link" (opens in a new browser tab through Colab's proxy), "embed" (inside the notebook) or "none"
     tunnel   also expose it over a Cloudflare quick tunnel (public HTTPS address + random access token), so the
-             ModelViz page on your own computer can use this GPU: click the GPU chip > Connect to a remote GPU,
+             modelViz-llm page on your own computer can use this GPU: click the GPU chip > Connect to a remote GPU,
              or open the printed link. Requests without the token are refused.
-    local_ui where your own ModelViz page runs (for the printed connect link)
+    local_ui where your own modelViz-llm page runs (for the printed connect link)
     Returns the uvicorn server; pass it to stop().
     """
     if "MODELS_ROOT" not in os.environ:
@@ -109,18 +109,18 @@ def launch(port: int = 8000, window: str = "link", height: int = 900, timeout: f
         public = _start_tunnel(port)
         server._tunnel_url = public
         link = f"{local_ui.rstrip('/')}/?remote={public}&token={token}"
-        print("Remote access for your own ModelViz page:\n"
+        print("Remote access for your own modelViz-llm page:\n"
               f"  address: {public}\n  token:   {token}\n"
-              f"  one-click (with your ModelViz running locally): {link}\n"
+              f"  one-click (with your modelViz-llm running locally): {link}\n"
               "Anyone with both the address and the token can use this runtime: don't share them.")
     if in_colab() and window != "none":
         from google.colab import output
         if window == "embed":
             output.serve_kernel_port_as_iframe(port, height=height)
         else:
-            output.serve_kernel_port_as_window(port, anchor_text="Open ModelViz (runs on this Colab GPU)")
+            output.serve_kernel_port_as_window(port, anchor_text="Open modelViz-llm (runs on this Colab GPU)")
     else:
-        print(f"ModelViz is running at {url}")
+        print(f"modelViz-llm is running at {url}")
     server._thread = thread
     return server
 

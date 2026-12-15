@@ -6,7 +6,7 @@ build-backend = "maturin"
 name = "model_viz_core"
 version = "0.2.0"
 requires-python = ">=3.9"
-description = "Fast tensor decoding and statistics for Model Viz"
+description = "Fast tensor decoding and statistics for modelViz-llm"
 
 [tool.maturin]
 features = ["pyo3/extension-module"]

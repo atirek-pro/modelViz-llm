@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Model Viz: Rust core (PyO3) + Python server, in one image.
+# modelViz-llm: Rust core (PyO3) + Python server, in one image.
 #
 #   docker compose up --build                                        -> CPU (Mac / any machine)
 #   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build   -> NVIDIA GPU

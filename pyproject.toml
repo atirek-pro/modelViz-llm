@@ -1,5 +1,5 @@
 [project]
-name = "model-viz"
+name = "modelviz-llm"
 version = "0.3.0"
 description = "Open any model and see, steer, edit, tune, compare and export it from the browser"
 readme = "README.md"

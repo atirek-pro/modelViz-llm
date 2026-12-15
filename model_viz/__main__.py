@@ -11,7 +11,7 @@ def main():
     parser.add_argument("--reload", action="store_true", help="auto-reload on code changes")
     args = parser.parse_args()
 
-    print(f"Model Viz running at http://127.0.0.1:{args.port}")
+    print(f"modelViz-llm running at http://127.0.0.1:{args.port}")
     # Localhost by default: the app can read local file paths you type in.
     uvicorn.run("model_viz.api.app:app", host=args.host, port=args.port, reload=args.reload)
 

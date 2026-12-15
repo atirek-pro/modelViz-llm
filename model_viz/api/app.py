@@ -23,7 +23,7 @@ from model_viz.api.routes import (  # noqa: E402
     tuning,
 )
 
-app = FastAPI(title="Model Viz")
+app = FastAPI(title="modelViz-llm")
 for r in (models, system, steering, analysis, tuning, ops, experiments):
     app.include_router(r.router)
 
@@ -47,7 +47,7 @@ async def require_token(request: Request, call_next):
     if token and request.url.path.startswith("/api/") and request.method != "OPTIONS":
         given = request.headers.get("x-modelviz-token") or request.headers.get("authorization", "").removeprefix("Bearer ")
         if not hmac.compare_digest(given or "", token):
-            return JSONResponse({"detail": "This ModelViz server needs its access token (Connect to a remote GPU)."}, 401)
+            return JSONResponse({"detail": "This modelViz-llm server needs its access token (Connect to a remote GPU)."}, 401)
     return await call_next(request)
 
 

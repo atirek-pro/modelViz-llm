@@ -2,7 +2,7 @@
 name = "model_viz_core"
 version = "0.2.0"
 edition = "2021"
-description = "Fast tensor decoding and statistics for Model Viz (PyO3 extension)"
+description = "Fast tensor decoding and statistics for modelViz-llm (PyO3 extension)"
 license = "MIT"
 
 [lib]
