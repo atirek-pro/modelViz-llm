@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"          # Mondays: re-check real Hub models against transformers
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Offline tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.10"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install the locked environment (CPU PyTorch, Rust core built by uv)
+        run: uv sync --frozen --python ${{ matrix.python }} --extra torch --extra formats --extra cache --extra rust --extra notebook --group dev
+
+      - name: Check frontend JavaScript syntax
+        run: for f in model_viz/static/*.js; do node --check "$f"; done
+
+      - name: Run tests
+        run: uv run --frozen pytest -q
+
+  ground-truth:
+    name: Hub models vs transformers (network)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MODEL_VIZ_NETWORK_TESTS: "1"
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.10"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --frozen --extra torch --group dev
+      - run: uv run --frozen pytest -q -m network

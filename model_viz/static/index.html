@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Viz — LLM layer & parameter explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="topbar">
+    <div class="brand">Model Viz</div>
+    <form id="load-form">
+      <input id="source-input" spellcheck="false" autocomplete="off" list="hub-results"
+             placeholder="Hugging Face repo (org/name) or local path: .safetensors, .bin/.pt, Orbax (JAX) folder">
+      <button class="btn primary" type="submit">Load</button>
+      <button class="btn" type="button" id="open-disk" title="Browse folders on this machine">Open from disk…</button>
+    </form>
+    <div class="presets" id="presets">
+      <span class="muted">Try:</span>
+      <button class="chip" data-src="HuggingFaceTB/SmolLM2-135M">SmolLM2-135M</button>
+      <button class="chip" data-src="openai-community/gpt2">GPT-2</button>
+      <button class="chip" data-src="Qwen/Qwen2.5-0.5B">Qwen2.5-0.5B</button>
+    </div>
+    <div class="spacer"></div>
+    <button class="chip hw-chip" id="hw-chip" type="button" title="Where models run: click to connect to a remote GPU (e.g. Colab)"></button>
+    <button class="btn small" id="experiments-btn" type="button" title="Save, load and share experiments">Experiments…</button>
+    <button class="btn small" id="theme-toggle" type="button">Toggle theme</button>
+  </header>
+
+  <div id="status" class="status" role="status"></div>
+  <section id="summary" class="tiles"></section>
+
+  <main class="layout">
+    <aside class="panel">
+      <div class="panel-head">Modules</div>
+      <input id="tree-filter" placeholder="Filter by name (e.g. q_proj, layers.3)">
+      <div id="tree" class="scroll"><div class="empty">Load a model to begin</div></div>
+    </aside>
+
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="graph">Modules</button>
+        <button class="tab-btn" data-tab="flow">Data flow</button>
+        <button class="tab-btn" data-tab="params">Parameters</button>
+        <button class="tab-btn" data-tab="act">Activations</button>
+        <button class="tab-btn" data-tab="steer">Steering</button>
+        <button class="tab-btn" data-tab="tune">Tuning</button>
+        <button class="tab-btn" data-tab="compare">Compare</button>
+        <button class="tab-btn" data-tab="merge">Merge &amp; export</button>
+        <div id="legend" class="legend"></div>
+      </div>
+      <div id="tab-graph" class="tab">
+        <div class="graph-toolbar">
+          <button class="btn small" id="zoom-out" title="Zoom out">−</button>
+          <button class="btn small" id="zoom-reset" title="Reset zoom">100%</button>
+          <button class="btn small" id="zoom-in" title="Zoom in">+</button>
+          <span class="muted">|</span>
+          <button class="btn small" id="expand-all">Expand all blocks</button>
+          <button class="btn small" id="collapse-all">Collapse all</button>
+          <span class="spacer"></span>
+          <span class="note">Module hierarchy from the weights · see Data flow for the traced graph</span>
+        </div>
+        <div id="graph-viewport"><div id="graph"><div class="empty">No model loaded</div></div></div>
+      </div>
+      <div id="tab-flow" class="tab hidden"><div id="flow" class="flow-host"></div></div>
+      <div id="tab-act" class="tab hidden"><div class="scroll"><div id="act"></div></div></div>
+      <div id="tab-steer" class="tab hidden"><div class="scroll"><div id="steer"></div></div></div>
+      <div id="tab-tune" class="tab hidden"><div class="scroll"><div id="tune"></div></div></div>
+      <div id="tab-compare" class="tab hidden"><div class="scroll"><div id="compare"></div></div></div>
+      <div id="tab-merge" class="tab hidden"><div class="scroll"><div id="merge"></div></div></div>
+      <div id="tab-params" class="tab hidden">
+        <div class="scroll"><div id="charts" class="charts"><div class="empty">No model loaded</div></div></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-head">Details</div>
+      <div id="details" class="scroll"><div class="empty">Select a layer or tensor</div></div>
+    </aside>
+  </main>
+  <div id="tooltip" class="tooltip" role="tooltip"></div>
+</div>
+<script src="vendor/dagre.min.js"></script>
+<script type="module" src="remote.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

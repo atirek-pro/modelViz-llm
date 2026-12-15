@@ -1,0 +1,76 @@
+[project]
+name = "model-viz"
+version = "0.3.0"
+description = "Open any model and see, steer, edit, tune, compare and export it from the browser"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "All rights reserved" }
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "huggingface_hub>=2.5",
+    "brotli>=1.2",                 # older brotli breaks huggingface_hub downloads served brotli-compressed
+    "numpy",
+    "pillow",                      # dummy images for tracing vision models with their own processor
+    "safetensors",
+    "transformers>=5.24",          # Gemma 4, EmbeddingGemma 2; key renaming used by the tree
+    "accelerate",
+    "peft",                        # LoRA tuning
+    "duckdb",                      # dataset explorer (SQL over the tuning data)
+    "timm",                        # PyTorch Image Models architectures
+    "gguf",                        # GGUF files
+    "sentencepiece",               # tokenizers (and llama.cpp's GGUF converter)
+]
+
+[project.optional-dependencies]
+# PyTorch: pick exactly one
+torch = ["torch>=2.10", "torchvision"]    # Mac: PyPI build (Apple GPU); Linux: CPU wheels
+cuda = ["torch>=2.10", "torchvision"]     # NVIDIA: CUDA 12.8 wheels
+nvidia = ["bitsandbytes"]                 # QLoRA + 8-bit AdamW on NVIDIA GPUs
+formats = ["onnx", "orbax-checkpoint", "tensorstore"]   # ONNX graphs, JAX / Orbax checkpoints
+cache = ["redis"]                         # shared cache (falls back to memory without a Redis server)
+rust = ["model_viz_core"]                 # Rust core (needs a Rust toolchain; built by uv through maturin)
+notebook = ["matplotlib"]                 # model_viz.plot_grid
+jax-train = ["jax", "flax", "optax", "google-tunix", "qwix", "datasets", "gcsfs"]   # train_qlora.py
+
+[project.scripts]
+model-viz = "model_viz.__main__:main"
+
+[dependency-groups]
+dev = ["pytest", "playwright", "ruff", "nbformat"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["model_viz"]
+
+[tool.uv]
+# the two PyTorch flavours can't be installed together
+conflicts = [[{ extra = "torch" }, { extra = "cuda" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "torch", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cu128", extra = "cuda" },
+]
+torchvision = [
+    { index = "pytorch-cpu", extra = "torch", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cu128", extra = "cuda" },
+]
+model_viz_core = { path = "rust/model_viz_core" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.ruff]
+line-length = 130

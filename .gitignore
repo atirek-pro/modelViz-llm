@@ -1,0 +1,26 @@
+# OS / IDE
+.DS_Store
+.idea/
+.claude
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+# Rust build output
+rust/model_viz_core/target/
+# Local Claude Code settings (may contain machine-specific permissions)
+.claude/settings.local.json
+# Model weights and outputs never belong in git (they live on the external SSD)
+ckpts/
+*.safetensors
+*.bin
+*.pt
+*.pt2
+*.pth
+*.onnx
+*.gguf
+.env
+.claude/*.lock
+
+# uv environment
+.venv/

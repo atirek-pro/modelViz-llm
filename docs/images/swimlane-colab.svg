@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="656" viewBox="0 0 1780 656" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/></marker><filter id="s" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity=".12"/></filter></defs>
+<rect width="1780" height="656" rx="14" fill="#ffffff"/>
+<text x="24" y="34" font-size="19" font-weight="700" fill="#1f2328">Using a Colab GPU from your own ModelViz page</text>
+<text x="24" y="56" font-size="13" fill="#59636e">The page stays on your computer; models, analysis and tuning run on Colab · dashed = every request afterwards</text>
+<rect x="24" y="72" width="1732" height="112" fill="#f6f8fa" stroke="#d8dee4"/>
+<rect x="24" y="72" width="5" height="112" fill="#2f6fdf"/>
+<text x="42" y="133" font-size="14" font-weight="700" fill="#1f2328">You</text>
+<rect x="24" y="184" width="1732" height="112" fill="#ffffff" stroke="#d8dee4"/>
+<rect x="24" y="184" width="5" height="112" fill="#7a5af5"/>
+<text x="42" y="245" font-size="14" font-weight="700" fill="#1f2328">Colab notebook</text>
+<rect x="24" y="296" width="1732" height="112" fill="#f6f8fa" stroke="#d8dee4"/>
+<rect x="24" y="296" width="5" height="112" fill="#e8643c"/>
+<text x="42" y="348" font-size="14" font-weight="700" fill="#1f2328">ModelViz on Colab</text>
+<text x="42" y="366" font-size="14" font-weight="400" fill="#59636e">127.0.0.1 only</text>
+<rect x="24" y="408" width="1732" height="112" fill="#ffffff" stroke="#d8dee4"/>
+<rect x="24" y="408" width="5" height="112" fill="#1aa37a"/>
+<text x="42" y="460" font-size="14" font-weight="700" fill="#1f2328">Cloudflare</text>
+<text x="42" y="478" font-size="14" font-weight="400" fill="#59636e">quick tunnel</text>
+<rect x="24" y="520" width="1732" height="112" fill="#f6f8fa" stroke="#d8dee4"/>
+<rect x="24" y="520" width="5" height="112" fill="#d4a015"/>
+<text x="42" y="572" font-size="14" font-weight="700" fill="#1f2328">Your browser</text>
+<text x="42" y="590" font-size="14" font-weight="400" fill="#59636e">ModelViz page</text>
+<line x1="188" y1="72" x2="188" y2="632" stroke="#d8dee4"/>
+<path d="M286.0,166.0 L286.0,202.0" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M370.0,240.0 L398.0,240.0" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M566.0,240.0 L594.0,240.0" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M678.0,278.0 L678.0,314.0" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M762.0,352.0 L770.0,352.0 Q776.0,352.0 776.0,358.0 L776.0,458.0 Q776.0,464.0 782.0,464.0 L790.0,464.0" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M958.0,464.0 L966.0,464.0 Q972.0,464.0 972.0,458.0 L972.0,246.0 Q972.0,240.0 978.0,240.0 L986.0,240.0" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1154.0,240.0 L1162.0,240.0 Q1168.0,240.0 1168.0,234.0 L1168.0,134.0 Q1168.0,128.0 1174.0,128.0 L1182.0,128.0" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1266.0,166.0 L1266.0,538.0" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1350.0,576.0 L1378.0,576.0" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1462.0,538.0 L1462.0,502.0" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M1462.0,426.0 L1462.0,390.0" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M1546.0,352.0 L1554.0,352.0 Q1560.0,352.0 1560.0,346.0 L1560.0,246.0 Q1560.0,240.0 1566.0,240.0 L1574.0,240.0" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a)"/>
+<g filter="url(#s)"><rect x="202.0" y="90.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="202.0" y="98.0" width="3.5" height="60" rx="1.5" fill="#2f6fdf"/>
+<circle cx="368.0" cy="92.0" r="10" fill="#2f6fdf"/><text x="368.0" y="96.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="216.0" y="124" font-size="12.5"  font-weight="600" fill="#1f2328">Open the notebook</text>
+<text x="216.0" y="140" font-size="12.5"  font-weight="400" fill="#59636e">GPU runtime</text>
+<g filter="url(#s)"><rect x="202.0" y="202.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="202.0" y="210.0" width="3.5" height="60" rx="1.5" fill="#7a5af5"/>
+<circle cx="368.0" cy="204.0" r="10" fill="#7a5af5"/><text x="368.0" y="208.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="216.0" y="236" font-size="12.5"  font-weight="600" fill="#1f2328">Clone + uv install</text>
+<text x="216.0" y="252" font-size="11.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="400" fill="#59636e">colab.setup()</text>
+<g filter="url(#s)"><rect x="398.0" y="202.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="398.0" y="210.0" width="3.5" height="60" rx="1.5" fill="#7a5af5"/>
+<circle cx="564.0" cy="204.0" r="10" fill="#7a5af5"/><text x="564.0" y="208.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="412.0" y="236" font-size="12.5"  font-weight="600" fill="#1f2328">Mount Drive</text>
+<text x="412.0" y="252" font-size="12.5"  font-weight="400" fill="#59636e">HF token from Secrets</text>
+<g filter="url(#s)"><rect x="594.0" y="202.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="594.0" y="210.0" width="3.5" height="60" rx="1.5" fill="#7a5af5"/>
+<circle cx="760.0" cy="204.0" r="10" fill="#7a5af5"/><text x="760.0" y="208.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="608.0" y="236" font-size="12.5"  font-weight="600" fill="#1f2328">Start the app</text>
+<text x="608.0" y="252" font-size="11.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="400" fill="#59636e">launch(tunnel=True)</text>
+<g filter="url(#s)"><rect x="594.0" y="314.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="594.0" y="322.0" width="3.5" height="60" rx="1.5" fill="#e8643c"/>
+<circle cx="760.0" cy="316.0" r="10" fill="#e8643c"/><text x="760.0" y="320.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="608.0" y="348" font-size="12.5"  font-weight="600" fill="#1f2328">uvicorn thread</text>
+<text x="608.0" y="364" font-size="12.5"  font-weight="400" fill="#59636e">random access token</text>
+<g filter="url(#s)"><rect x="790.0" y="426.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="790.0" y="434.0" width="3.5" height="60" rx="1.5" fill="#1aa37a"/>
+<circle cx="956.0" cy="428.0" r="10" fill="#1aa37a"/><text x="956.0" y="432.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="804.0" y="460" font-size="12.5"  font-weight="600" fill="#1f2328">Public HTTPS address</text>
+<text x="804.0" y="476" font-size="12.5"  font-weight="400" fill="#59636e">*.trycloudflare.com</text>
+<g filter="url(#s)"><rect x="986.0" y="202.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="986.0" y="210.0" width="3.5" height="60" rx="1.5" fill="#7a5af5"/>
+<circle cx="1152.0" cy="204.0" r="10" fill="#7a5af5"/><text x="1152.0" y="208.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="1000.0" y="236" font-size="12.5"  font-weight="600" fill="#1f2328">Print address + token</text>
+<text x="1000.0" y="252" font-size="12.5"  font-weight="400" fill="#59636e">one-click link</text>
+<g filter="url(#s)"><rect x="1182.0" y="90.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="1182.0" y="98.0" width="3.5" height="60" rx="1.5" fill="#2f6fdf"/>
+<circle cx="1348.0" cy="92.0" r="10" fill="#2f6fdf"/><text x="1348.0" y="96.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<text x="1196.0" y="124" font-size="12.5"  font-weight="600" fill="#1f2328">Click the link</text>
+<text x="1196.0" y="140" font-size="12.5"  font-weight="400" fill="#59636e">(or GPU chip → Connect)</text>
+<g filter="url(#s)"><rect x="1182.0" y="538.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="1182.0" y="546.0" width="3.5" height="60" rx="1.5" fill="#d4a015"/>
+<circle cx="1348.0" cy="540.0" r="10" fill="#d4a015"/><text x="1348.0" y="544.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<text x="1196.0" y="572" font-size="12.5"  font-weight="600" fill="#1f2328">Test &amp; connect</text>
+<text x="1196.0" y="588" font-size="12.5"  font-weight="400" fill="#59636e">shows the Colab GPU</text>
+<g filter="url(#s)"><rect x="1378.0" y="538.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="1378.0" y="546.0" width="3.5" height="60" rx="1.5" fill="#d4a015"/>
+<circle cx="1544.0" cy="540.0" r="10" fill="#d4a015"/><text x="1544.0" y="544.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">10</text>
+<text x="1392.0" y="572" font-size="12.5"  font-weight="600" fill="#1f2328">Every /api call</text>
+<text x="1392.0" y="588" font-size="12.5"  font-weight="400" fill="#59636e">+ X-ModelViz-Token</text>
+<g filter="url(#s)"><rect x="1378.0" y="426.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="1378.0" y="434.0" width="3.5" height="60" rx="1.5" fill="#1aa37a"/>
+<circle cx="1544.0" cy="428.0" r="10" fill="#1aa37a"/><text x="1544.0" y="432.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">11</text>
+<text x="1392.0" y="468" font-size="12.5"  font-weight="600" fill="#1f2328">Forwarded over HTTPS</text>
+<g filter="url(#s)"><rect x="1378.0" y="314.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="1378.0" y="322.0" width="3.5" height="60" rx="1.5" fill="#e8643c"/>
+<circle cx="1544.0" cy="316.0" r="10" fill="#e8643c"/><text x="1544.0" y="320.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">12</text>
+<text x="1392.0" y="348" font-size="12.5"  font-weight="600" fill="#1f2328">Token checked</text>
+<text x="1392.0" y="364" font-size="12.5"  font-weight="400" fill="#59636e">then runs on the GPU</text>
+<g filter="url(#s)"><rect x="1574.0" y="202.0" width="168" height="76" rx="9" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="1574.0" y="210.0" width="3.5" height="60" rx="1.5" fill="#7a5af5"/>
+<circle cx="1740.0" cy="204.0" r="10" fill="#7a5af5"/><text x="1740.0" y="208.0" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">13</text>
+<text x="1588.0" y="236" font-size="12.5"  font-weight="600" fill="#1f2328">Stop</text>
+<text x="1588.0" y="252" font-size="11.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="400" fill="#59636e">colab.stop(server)</text>
+</svg>

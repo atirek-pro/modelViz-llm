@@ -1,0 +1,20 @@
+# NVIDIA GPU variant. Use together with the base file:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d     (or: make gpu)
+#
+# Needs a Linux (or WSL2) host with the NVIDIA driver and the NVIDIA Container Toolkit.
+# Set MODELS_SSD in a .env file to the drive/folder that should hold the models.
+# CUDA 12.8 wheels (the "cuda" extra in pyproject.toml) cover Turing (T4) through Blackwell.
+services:
+  model-viz:
+    build:
+      args:
+        UV_EXTRAS: "--extra cuda --extra nvidia --extra formats --extra cache"
+    image: model-viz:gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

@@ -1,0 +1,49 @@
+# docker compose up -d   (or: make up)   ->   http://127.0.0.1:8000
+# builds the image from the current code every time (cached layers), then runs it
+#
+# Models, datasets and tuning outputs live on the external SSD (mounted at /models).
+# Set MODELS_SSD in a .env file next to this one, e.g. MODELS_SSD=/Volumes/MyDrive (see .env.example).
+services:
+  # Shared cache (model headers, layer trees, tensor stats, traced graphs, comparisons).
+  # Published on localhost too, so the native server (python -m model_viz) uses the same cache.
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "1gb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - type: bind
+        source: ${MODELS_SSD:?set MODELS_SSD in .env to the drive that holds ai-models}/ai-models/redis
+        target: /data
+    restart: unless-stopped
+
+  model-viz:
+    build: .
+    # always build from this folder (layer cache makes it quick when nothing changed) and never try to
+    # pull "model-viz" from a registry: `docker compose up -d` = build + run with the current code
+    pull_policy: build
+    depends_on: [redis]
+    image: model-viz:latest
+    ports:
+      - "127.0.0.1:8000:8000"          # only reachable from this Mac
+    environment:
+      MODELS_ROOT: /models
+      MODEL_VIZ_ALLOW_REMOTE_CODE: "1"  # opt-in per repo in the UI; code runs only in this container
+      HF_TOKEN: ${HF_TOKEN:-}           # for gated models (Gemma, Llama)
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - type: bind
+        source: ${MODELS_SSD:?set MODELS_SSD in .env to the drive that holds ai-models}/ai-models
+        target: /models
+      - type: bind                      # browse local checkpoints on the SSD as /ssd/... (read-only)
+        source: ${MODELS_SSD:?set MODELS_SSD in .env to the drive that holds ai-models}
+        target: /ssd
+        read_only: true
+    # Hardening, so opted-in model code can't do much beyond this container:
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

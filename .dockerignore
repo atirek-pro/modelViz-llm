@@ -1,0 +1,11 @@
+.idea
+.git
+**/__pycache__
+**/*.pyc
+ckpts
+rust/model_viz_core/target
+*.safetensors
+*.onnx
+*.pt
+*.pt2
+.venv

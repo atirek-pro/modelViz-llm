@@ -1,0 +1,20 @@
+[package]
+name = "model_viz_core"
+version = "0.2.0"
+edition = "2021"
+description = "Fast tensor decoding and statistics for Model Viz (PyO3 extension)"
+license = "MIT"
+
+[lib]
+name = "model_viz_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["extension-module", "abi3-py39"] }
+rayon = "1.10"
+memmap2 = "0.9"
+half = "2.4"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
