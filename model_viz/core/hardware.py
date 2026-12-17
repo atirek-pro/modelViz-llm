@@ -13,6 +13,19 @@ from __future__ import annotations
 import functools
 import os
 
+def _total_memory() -> int:
+    """Installed RAM in bytes, on any OS (os.sysconf doesn't exist on Windows)."""
+    try:
+        import psutil
+        return int(psutil.virtual_memory().total)
+    except Exception:
+        pass
+    if hasattr(os, "sysconf"):
+        try:
+            return os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
+        except (ValueError, OSError):
+            pass
+    return 16 * 2**30   # last resort if nothing can tell us
 
 @functools.lru_cache(maxsize=1)
 def info() -> dict:
@@ -21,7 +34,7 @@ def info() -> dict:
         p = torch.cuda.get_device_properties(0)
         return {"device": "cuda", "name": p.name, "memory_bytes": int(p.total_memory),
                 "bf16": bool(torch.cuda.is_bf16_supported()), "count": torch.cuda.device_count()}
-    mem = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") if hasattr(os, "sysconf") else 16 * 2**30
+    mem = _total_memory()
     if torch.backends.mps.is_available():
         return {"device": "mps", "name": "Apple Silicon GPU", "memory_bytes": int(mem), "bf16": True, "count": 1}
     return {"device": "cpu", "name": "CPU", "memory_bytes": int(mem), "bf16": True, "count": 1}
